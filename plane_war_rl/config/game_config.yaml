@@ -1,0 +1,34 @@
+window:
+  width: 840
+  height: 840
+  fps: 60
+
+player:
+  speed: 6.0
+  width: 70
+  height: 89
+  start_x: 400
+  start_y: 800
+  init_hp: 10
+  shoot_cooldown_primary: 15
+  shoot_cooldown_secondary: 25
+
+bullet:
+  player_speed_fast: 8.0
+  player_speed_slow: 3.0
+  enemy_speed: 4.0
+  width: 22
+  height: 56
+  damage_strong: 4
+  damage_weak: 2
+  spread_speed: 3.0
+  spread_count: 3
+  spread_angle: 0.3 # radians roughly per side bullet
+
+enemy:
+  width: 96
+  height: 96
+  base_speed_min: 0.8
+  base_speed_max: 1.2
+  spawn_rate_initial: 3  # percent chance per frame, roughly 生成率
+  max_count_base: 2
