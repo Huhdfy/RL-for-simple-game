@@ -12,7 +12,7 @@ import torch
 with open(r'd:\code\demo\plane_war_rl\config\game_config.yaml', 'r', encoding='utf-8') as f:
     config = yaml.safe_load(f)
 
-NUM_ROUNDS = 5
+NUM_ROUNDS = 20
 
 # ========== PPO 测试 ==========
 print("="*60)
@@ -60,7 +60,7 @@ dqn_env = GameEnv(config)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # 使用帧堆叠的 DQN 模型
-dqn_model_path = r'd:\code\demo\weights\dqn_ep850.pth'
+dqn_model_path = r'd:\code\demo\weights\dqn_ep2800.pth'
 stack_size = Config.stack_size  # 4
 
 try:
@@ -73,7 +73,7 @@ try:
         state_dict = checkpoint
     
     # 创建模型：167 × 4 = 668 输入维度
-    base_obs = 167
+    base_obs = 108
     dqn_model = DQN(base_obs, dqn_env.action_space.n, stack_size=stack_size).to(device)
     dqn_model.load_state_dict(state_dict)
     dqn_model.eval()

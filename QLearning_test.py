@@ -47,7 +47,7 @@ def run_game():
 
     # 环境
     env = GameEnv(config)
-    base_obs_dim = 167  # 单帧观测维度
+    base_obs_dim = 108  # 单帧观测维度
     act_dim = env.action_space.n
     stack_size = Config.stack_size  # 帧堆叠数量
 
@@ -59,7 +59,7 @@ def run_game():
     frame_stacker = FrameStacker(stack_size)
     
     # 加载权重
-    model_path = r'd:\code\demo\weights\dqn_ep850.pth'
+    model_path = r'd:\code\demo\weights\dqn_ep1800.pth'
     if not os.path.exists(model_path):
         print(f"Error: Model file not found at {model_path}")
         # Try fallback
@@ -104,7 +104,7 @@ def run_game():
             action = q_values.argmax().item()
 
         # 执行动作
-        next_obs, reward, terminated, truncated, _ = env.step(action, True)
+        next_obs, reward, terminated, truncated, _ = env.step(action, False)
         
         # 更新帧堆栈
         frame_stacker.push(next_obs)

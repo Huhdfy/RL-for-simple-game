@@ -123,7 +123,7 @@ class GameEnv(gym.Env):
         enemy_bullet_info.sort(key=lambda x: x[0])
 
         if len(enemy_bullet_info) < MAX_BULLET_NUM:
-            enemy_bullet_info.extend([[0,2,2,0,0,0]]*(MAX_BULLET_NUM-len(enemy_bullet_info)))
+            enemy_bullet_info.extend([[0,2,2,0,0,0,0]]*(MAX_BULLET_NUM-len(enemy_bullet_info)))
         else:
             enemy_bullet_info = enemy_bullet_info[:MAX_BULLET_NUM]
         obs = []
