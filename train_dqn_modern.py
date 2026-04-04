@@ -7,6 +7,12 @@ import argparse
 import datetime
 import math
 import os
+import sys
+
+# 手动处理根目录和 src 目录路径
+project_root = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(project_root)
+sys.path.append(os.path.join(project_root, 'plane_war_rl', 'src'))
 
 import numpy as np
 import torch
@@ -18,7 +24,9 @@ from torch.utils.tensorboard import SummaryWriter
 GAMMA = 0.995
 STACK_SIZE = Config.stack_size
 
-with open(r"d:\code\demo\plane_war_rl\config\game_config.yaml", "r", encoding="utf-8") as f:
+# 使用项目根目录拼接路径，避免 D:\ 这种硬编码
+config_path = os.path.join(project_root, 'plane_war_rl', 'config', 'game_config.yaml')
+with open(config_path, "r", encoding="utf-8") as f:
     config = yaml.safe_load(f)
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

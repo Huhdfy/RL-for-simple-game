@@ -59,6 +59,9 @@ def main():
             
     print(engine.kill_count)
     pygame.quit()
+    print(engine.kill_count)
+    print(engine.score)
+
 
 if __name__ == "__main__":
     main()
